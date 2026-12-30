@@ -122,17 +122,23 @@
     <div class="lb-topbar">
       <span class="lb-counter" id="lb-counter">1 / 1</span>
       <div class="lb-actions">
-        <a id="lb-download" class="btn btn-sm btn-outline" download>⬇ Descargar</a>
-        <button type="button" id="lb-close" class="btn btn-sm btn-accent">✕ Cerrar</button>
+        <div class="lb-zoom-controls" role="group" aria-label="Controles de zoom">
+          <button type="button" id="lb-zoom-out" class="lb-zoom-btn" aria-label="Alejar imagen" title="Alejar (-)">−</button>
+          <button type="button" id="lb-zoom-reset" class="lb-zoom-level" aria-label="Restablecer zoom al 100%" title="Restablecer zoom (0)">100%</button>
+          <button type="button" id="lb-zoom-in" class="lb-zoom-btn" aria-label="Acercar imagen" title="Acercar (+)">+</button>
+        </div>
+        <a id="lb-download" class="btn btn-sm btn-outline" download>⬇ <span class="lb-btn-text">Descargar</span></a>
+        <button type="button" id="lb-close" class="btn btn-sm btn-accent">✕ <span class="lb-btn-text">Cerrar</span></button>
       </div>
     </div>
     <div class="lb-stage" id="lb-stage">
       <button type="button" class="lb-nav" id="lb-prev" aria-label="Imagen anterior">‹</button>
       <figure class="lb-figure">
-        <img id="lb-img" alt="Hoja del catálogo">
+        <img id="lb-img" alt="Hoja del catálogo" draggable="false">
       </figure>
       <button type="button" class="lb-nav" id="lb-next" aria-label="Imagen siguiente">›</button>
     </div>
+    <div class="lb-hint" aria-hidden="true">Rueda del mouse, doble toque o pellizco para hacer zoom · Arrastra para moverte</div>
   </dialog>
 
 </body>

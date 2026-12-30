@@ -3,6 +3,13 @@ CATALOGO_GEB_29_SEPT_LIVIANO.html
 DISEÑOS DE HOJAS PARA CATALOGO/
 grupo-betel-catalogo.png
 
+# Secretos y estado mutable del servidor (Admin Panel PHP)
+data/.admin.php
+data/.rate_limit.json
+data/.catalog.lock
+data/catalog.json.bak
+catalogo-deploy.zip
+
 # Sistema operativo
 .DS_Store
 Thumbs.db

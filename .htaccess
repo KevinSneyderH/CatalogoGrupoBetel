@@ -1,0 +1,20 @@
+DirectoryIndex index.html
+Options -Indexes
+
+# Block direct access to sensitive files, dotfiles, locks, and backups
+<FilesMatch "(^\.|\.(bak|lock|log|sql|env)$|^(\.admin\.php|\.rate_limit\.json)$)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^data/(\.admin\.php|\.rate_limit\.json|\.catalog\.lock|catalog\.json\.bak)$ - [F,L,NC]
+</IfModule>
+
+# Disable caching for dynamic API and live catalog JSON
+<IfModule mod_headers.c>
+  <FilesMatch "^(api\.php|catalog\.json|admin\.html)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+  </FilesMatch>
+</IfModule>

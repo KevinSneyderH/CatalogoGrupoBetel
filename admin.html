@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b3178">
+  <title>Panel Admin — Grupo Empresarial Betel</title>
+  <link rel="icon" type="image/png" href="assets/logo-betel.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ═══════ LOADING ═══════ -->
+  <div id="panel-loading" class="auth-shell">
+    <div class="auth-card">
+      <img src="assets/logo-betel.png" alt="Grupo Empresarial Betel" class="auth-logo">
+      <p class="auth-muted">Verificando acceso...</p>
+    </div>
+  </div>
+
+  <!-- ═══════ SETUP INICIAL (PRIMERA VEZ) ═══════ -->
+  <div id="panel-setup" class="auth-shell" hidden>
+    <div class="auth-card">
+      <img src="assets/logo-betel.png" alt="Grupo Empresarial Betel" class="auth-logo">
+      <h1 class="auth-title">Configurar Panel Admin</h1>
+      <p class="auth-subtitle">Es tu primera vez ingresando. Crea una contraseña segura para administrar marcas, hojas y banners del catálogo.</p>
+      <form id="form-setup" class="auth-form">
+        <div class="form-group">
+          <label for="setup-pass">Nueva contraseña (mínimo 6 caracteres)</label>
+          <input type="password" id="setup-pass" minlength="6" required autocomplete="new-password" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label for="setup-confirm">Confirmar contraseña</label>
+          <input type="password" id="setup-confirm" minlength="6" required autocomplete="new-password" placeholder="••••••••">
+        </div>
+        <p class="form-error" id="setup-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Crear contraseña y entrar</button>
+      </form>
+      <a href="index.html" class="auth-back">← Volver al catálogo</a>
+    </div>
+  </div>
+
+  <!-- ═══════ LOGIN ═══════ -->
+  <div id="panel-login" class="auth-shell" hidden>
+    <div class="auth-card">
+      <img src="assets/logo-betel.png" alt="Grupo Empresarial Betel" class="auth-logo">
+      <h1 class="auth-title">PANEL <span>ADMIN</span></h1>
+      <p class="auth-subtitle">Ingresa tu contraseña para editar marcas, hojas del catálogo y banners.</p>
+      <form id="form-login" class="auth-form">
+        <div class="form-group">
+          <label for="login-pass">Contraseña</label>
+          <input type="password" id="login-pass" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <p class="form-error" id="login-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+      </form>
+      <a href="index.html" class="auth-back">← Volver al catálogo</a>
+    </div>
+  </div>
+
+  <!-- ═══════ DASHBOARD ═══════ -->
+  <div id="panel-dashboard" hidden>
+    <header class="admin-topbar">
+      <div class="admin-topbar-left">
+        <img src="assets/logo-betel.png" alt="Betel" class="admin-topbar-logo">
+        <div class="admin-title">PANEL <span>ADMIN</span></div>
+      </div>
+      <div class="admin-topbar-actions">
+        <a href="index.html" class="btn btn-sm btn-outline" target="_blank" rel="noopener">↗ Ver catálogo</a>
+        <button type="button" id="btn-backup" class="btn btn-sm btn-outline">💾 Respaldo</button>
+        <button type="button" id="btn-open-pass" class="btn btn-sm btn-outline">🔑 Clave</button>
+        <button type="button" id="btn-logout" class="btn btn-sm btn-accent">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <main class="admin-body">
+      <div class="admin-tip">
+        Los cambios que hagas aquí (marcas, logos, hojas o banners) se guardan directamente en el servidor y se ven <strong>al instante</strong> para todos los clientes.
+      </div>
+
+      <!-- Configuración general -->
+      <section class="admin-card" aria-labelledby="cfg-heading">
+        <h2 class="admin-card-title" id="cfg-heading">Configuración general</h2>
+        <form id="form-config">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cfg-nombre">Nombre de la empresa</label>
+              <input type="text" id="cfg-nombre" required maxlength="120" placeholder="GRUPO EMPRESARIAL BETEL">
+            </div>
+            <div class="form-group">
+              <label for="cfg-slogan">Subtítulo</label>
+              <input type="text" id="cfg-slogan" maxlength="120" placeholder="Catálogo Comercial">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-sm btn-primary">✓ Guardar configuración</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Banners -->
+      <section class="admin-card" aria-labelledby="banners-heading">
+        <h2 class="admin-card-title" id="banners-heading">Banners de inicio</h2>
+        <div class="banners-admin">
+          <button type="button" class="banner-admin-slot" data-banner-idx="0" id="banner-slot-0">
+            <img id="banner-prev-0" alt="Banner 1">
+            <span class="ba-label">Banner 1 — Clic para cambiar</span>
+          </button>
+          <button type="button" class="banner-admin-slot" data-banner-idx="1" id="banner-slot-1">
+            <img id="banner-prev-1" alt="Banner 2">
+            <span class="ba-label">Banner 2 — Clic para cambiar</span>
+          </button>
+        </div>
+        <input type="file" id="banner-file-input" accept="image/png,image/jpeg,image/webp" hidden>
+      </section>
+
+      <!-- Marcas -->
+      <section class="admin-card" aria-labelledby="marcas-heading-admin">
+        <div class="admin-card-head">
+          <h2 class="admin-card-title" id="marcas-heading-admin">Marcas y catálogos <span class="pill" id="admin-marcas-count">0</span></h2>
+          <button type="button" id="btn-new-marca" class="btn btn-sm btn-primary">＋ Nueva marca</button>
+        </div>
+        <div class="marcas-list" id="admin-marcas-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════ MODAL MARCA ═══════ -->
+  <dialog id="marca-modal" class="admin-dialog" aria-labelledby="marca-modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title" id="marca-modal-title">Nueva marca</h2>
+      <button type="button" id="btn-close-marca" class="btn btn-sm btn-ghost" aria-label="Cerrar">✕</button>
+    </div>
+
+    <form id="form-marca" class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="m-nombre">Nombre *</label>
+          <input type="text" id="m-nombre" required maxlength="120" placeholder="Ej: LA HUERTA">
+        </div>
+        <div class="form-group">
+          <label for="m-color">Color de marca</label>
+          <input type="color" id="m-color" value="#0b3178">
+        </div>
+        <div class="form-group full">
+          <label for="m-desc">Descripción</label>
+          <textarea id="m-desc" maxlength="300" placeholder="Descripción breve de la marca"></textarea>
+        </div>
+        <div class="form-group full">
+          <label>Logo de la marca</label>
+          <div class="logo-editor">
+            <div class="logo-preview-box" id="m-logo-preview">
+              <span>Sin logo</span>
+            </div>
+            <div class="logo-editor-actions">
+              <button type="button" id="btn-pick-logo" class="btn btn-sm btn-ghost">📁 Seleccionar logo</button>
+              <button type="button" id="btn-remove-logo" class="btn btn-sm btn-ghost-danger" hidden>Quitar logo</button>
+              <small class="field-hint">PNG, JPG o WebP. Se optimiza automáticamente.</small>
+            </div>
+          </div>
+          <input type="file" id="m-logo-input" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="btn-save-marca" class="btn btn-sm btn-primary">✓ Guardar marca</button>
+      </div>
+    </form>
+
+    <hr class="modal-divider">
+
+    <section class="media-editor" aria-labelledby="media-editor-title">
+      <div class="admin-card-head">
+        <h3 class="media-editor-title" id="media-editor-title">Hojas del catálogo <span class="pill" id="m-media-count">0</span></h3>
+        <button type="button" id="btn-add-media" class="btn btn-sm btn-primary">＋ Agregar hojas</button>
+      </div>
+      <p class="field-hint" id="m-media-note">Puedes seleccionar varias imágenes a la vez. Se suben y optimizan automáticamente.</p>
+      <div id="m-upload-status" class="upload-status" hidden></div>
+      <div class="imgs-preview" id="m-media-grid"></div>
+      <input type="file" id="m-media-input" accept="image/png,image/jpeg,image/webp" multiple hidden>
+      <input type="file" id="m-replace-input" accept="image/png,image/jpeg,image/webp" hidden>
+    </section>
+
+    <div class="modal-foot">
+      <button type="button" id="btn-done-marca" class="btn btn-sm btn-ghost">Listo</button>
+    </div>
+  </dialog>
+
+  <!-- ═══════ MODAL CAMBIAR CLAVE ═══════ -->
+  <dialog id="password-modal" class="admin-dialog admin-dialog-sm" aria-labelledby="pass-modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title" id="pass-modal-title">Cambiar contraseña</h2>
+      <button type="button" id="btn-close-pass" class="btn btn-sm btn-ghost" aria-label="Cerrar">✕</button>
+    </div>
+    <form id="form-password" class="modal-body">
+      <div class="form-group">
+        <label for="cp-current">Contraseña actual</label>
+        <input type="password" id="cp-current" required autocomplete="current-password">
+      </div>
+      <div class="form-group">
+        <label for="cp-new">Nueva contraseña (mínimo 6 caracteres)</label>
+        <input type="password" id="cp-new" required minlength="6" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label for="cp-confirm">Confirmar nueva contraseña</label>
+        <input type="password" id="cp-confirm" required minlength="6" autocomplete="new-password">
+      </div>
+      <p class="form-error" id="cp-error" hidden></p>
+      <div class="form-actions">
+        <button type="button" id="btn-cancel-pass" class="btn btn-sm btn-ghost">Cancelar</button>
+        <button type="submit" class="btn btn-sm btn-primary">Actualizar contraseña</button>
+      </div>
+    </form>
+  </dialog>
+
+</body>
+</html>
