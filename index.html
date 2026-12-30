@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo comercial digital de Grupo Empresarial Betel S.A.S. Explora nuestras marcas aliadas y portafolio de productos.">
+  <meta name="theme-color" content="#0b3178">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Catálogo Betel">
+  <title>Catálogo — Grupo Empresarial Betel</title>
+  <link rel="icon" type="image/png" href="assets/logo-betel.png">
+  <link rel="apple-touch-icon" href="assets/logo-betel.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data/catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- SPLASH -->
+  <div id="splash" aria-hidden="true">
+    <img src="assets/logo-betel.png" alt="Grupo Empresarial Betel" width="240" height="240">
+    <p>Cargando catálogo...</p>
+  </div>
+
+  <!-- ═══════ VISTA HOME ═══════ -->
+  <div class="view active" id="view-home">
+    <header class="topbar">
+      <a class="topbar-left" href="#inicio" id="home-brand-link" aria-label="Grupo Empresarial Betel — Ir al inicio">
+        <img class="topbar-logo" src="assets/logo-betel.png" alt="Logo Grupo Empresarial Betel" width="54" height="54">
+        <div class="topbar-texts">
+          <span class="topbar-main" id="cfg-title">GRUPO EMPRESARIAL BETEL</span>
+          <span class="topbar-sub" id="cfg-subtitle">Catálogo Comercial</span>
+        </div>
+      </a>
+      <div class="topbar-nav">
+        <label class="search-wrap" for="brand-search">
+          <span class="sr-only">Buscar marca</span>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="brand-search" class="search-input" placeholder="Buscar marca..." autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section class="banners" id="banners-home" aria-label="Banners principales">
+        <div class="banner-slot">
+          <img src="assets/banners/banner-1.webp" alt="Grupo Empresarial Betel — Banner 1" fetchpriority="high" decoding="async">
+          <div class="banner-overlay">
+            <div class="banner-label">GRUPO EMPRESARIAL BETEL</div>
+          </div>
+        </div>
+        <div class="banner-slot">
+          <img src="assets/banners/banner-2.webp" alt="Grupo Empresarial Betel — Banner 2" decoding="async">
+          <div class="banner-overlay">
+            <div class="banner-label">GRUPO EMPRESARIAL BETEL</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-wrap" aria-labelledby="marcas-heading">
+        <div class="section-header">
+          <h1 class="section-title" id="marcas-heading">NUESTRAS MARCAS</h1>
+          <div class="pill" id="contador" aria-live="polite">16 marcas</div>
+        </div>
+
+        <div class="brands-grid" id="brands-grid"></div>
+
+        <!-- CIERRE MOTIVACIONAL EQUIPO DE VENTAS -->
+        <section class="sales-motivation" aria-label="Mensaje para nuestro equipo de ventas">
+          <div class="sales-motivation-mark">BETEL</div>
+          <p class="sales-motivation-quote">“Cada cliente es una nueva oportunidad para servir, conectar y crecer.”</p>
+          <p class="sales-motivation-sub">Tu actitud abre puertas. Tu compromiso construye resultados.</p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Grupo Empresarial Betel S.A.S · Catálogo Comercial</p>
+    </footer>
+  </div>
+
+  <!-- ═══════ VISTA MARCA ═══════ -->
+  <div class="view" id="view-marca">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="btn btn-sm btn-outline" id="btn-volver">← Volver</button>
+      </div>
+      <div class="topbar-brand-meta">
+        <span class="topbar-main" id="marca-topbar-name"></span>
+        <span class="pill pill-light" id="marca-topbar-count"></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="marca-hero" id="marca-hero">
+        <div class="marca-hero-logo" id="marca-hero-logo"></div>
+        <div class="marca-hero-info">
+          <h1 id="marca-hero-title"></h1>
+          <p id="marca-hero-desc"></p>
+        </div>
+        <div class="marca-hero-accent" id="marca-hero-accent"></div>
+      </section>
+
+      <section class="media-grid" id="media-grid" aria-label="Hojas del catálogo"></section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Grupo Empresarial Betel S.A.S · Catálogo Comercial</p>
+    </footer>
+  </div>
+
+  <!-- ═══════ LIGHTBOX ═══════ -->
+  <dialog id="lightbox" aria-label="Visor de imagen del catálogo">
+    <div class="lb-topbar">
+      <span class="lb-counter" id="lb-counter">1 / 1</span>
+      <div class="lb-actions">
+        <a id="lb-download" class="btn btn-sm btn-outline" download>⬇ Descargar</a>
+        <button type="button" id="lb-close" class="btn btn-sm btn-accent">✕ Cerrar</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <button type="button" class="lb-nav" id="lb-prev" aria-label="Imagen anterior">‹</button>
+      <figure class="lb-figure">
+        <img id="lb-img" alt="Hoja del catálogo">
+      </figure>
+      <button type="button" class="lb-nav" id="lb-next" aria-label="Imagen siguiente">›</button>
+    </div>
+  </dialog>
+
+</body>
+</html>
